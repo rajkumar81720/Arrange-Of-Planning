@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tech Tribe | Photo Gallery</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Inter, sans-serif;
+      background: #0f1724;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    /* === Vertical Logo === */
+    .logo {
+      position: fixed;
+      top: 50%;
+      left: 20px;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      z-index: 1000;
+      cursor: pointer;
+    }
+
+    .logo span {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #7b7b7b;
+      transition: all 0.3s ease;
+    }
+
+    /* Hover glow effect */
+    .logo:hover span {
+      color: #00f5ff;
+      text-shadow: 0 0 8px rgba(0, 245, 255, 0.7),
+                   0 0 16px rgba(0, 245, 255, 0.5),
+                   0 0 24px rgba(0, 255, 149, 0.4);
+      transform: scale(1.2);
+    }
+
+    /* === Gallery === */
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      width: 100%;
+      margin-left: 80px; /* space for vertical logo */
+    }
+
+    .card {
+      background: #1a2233;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+    .card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.7);
+    }
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+    .desc {
+      padding: 12px 15px;
+    }
+    .desc h3 {
+      margin: 0 0 6px;
+      font-size: 1.1rem;
+    }
+    .desc p {
+      margin: 0;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+    .index {
+      font-size: 0.8rem;
+      opacity: 0.6;
+      margin-top: 6px;
+    }
+
+    /* Fullscreen viewer */
+    .viewer {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.85);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+    .viewer img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.8);
+    }
+    .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 2rem;
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <!-- Vertical Logo -->
+  <div class="logo" onclick="scrollToTop()">
+    <span>T</span>
+    <span>E</span>
+    <span>C</span>
+    <span>H</span>
+    <span>T</span>
+    <span>R</span>
+    <span>I</span>
+    <span>B</span>
+    <span>E</span>
+  </div>
+
+  <!-- Photo Gallery -->
+  <main class="container">
+    <div class="card" onclick="openViewer('https://i.im.ge/2025/09/17/nidt8X.WhatsApp-Image-2025-09-17-at-22-56-36-7b760570.jpeg')">
+      <img src="https://i.im.ge/2025/09/17/nidt8X.WhatsApp-Image-2025-09-17-at-22-56-36-7b760570.jpeg" alt="Golden Evening">
+      <div class="desc">
+        <h3>WSNs Protocol</h3>
+        <p>Illustrates how wireless sensor network devices connect to the cloud via various protocols for data storage, processing, and application use.</p>
+        <div class="index">1 / 5</div>
+      </div>
+    </div>
+
+    <div class="card" onclick="openViewer('https://i.im.ge/2025/09/17/nidAM8.WhatsApp-Image-2025-09-17-at-22-59-03-a96c0913.jpeg')">
+      <img src="https://i.im.ge/2025/09/17/nidAM8.WhatsApp-Image-2025-09-17-at-22-59-03-a96c0913.jpeg" alt="Chill by the Sea">
+      <div class="desc">
+        <h3>IoT Communication Protocols</h3>
+        <p> An overview of three key communication protocols used in the Internet of Things (IoT): HTTP/HTTPS, Zigbee, and Bluetooth Low Energy (BLE).</p>
+        <div class="index">2 / 5</div>
+      </div>
+    </div>
+
+    <div class="card" onclick="openViewer('https://i.im.ge/2025/09/17/nidCIh.WhatsApp-Image-2025-09-17-at-22-59-17-62dafa15.jpeg')">
+      <img src="https://i.im.ge/2025/09/17/nidCIh.WhatsApp-Image-2025-09-17-at-22-59-17-62dafa15.jpeg" alt="Into the Woods">
+      <div class="desc">
+        <h3>IoT Architecture</h3>
+        <p>A layered framework that connects sensors, gateways, and cloud platforms to collect, analyze, and share real-time data for smart decision-making.</p>
+        <div class="index">3 / 5</div>
+      </div>
+    </div>
+
+    <div class="card" onclick="openViewer('https://i.im.ge/2025/09/17/nidExM.WhatsApp-Image-2025-09-17-at-22-59-03-b5f84c51.jpeg')">
+      <img src="https://i.im.ge/2025/09/17/nidExM.WhatsApp-Image-2025-09-17-at-22-59-03-b5f84c51.jpeg" alt="City Lights">
+      <div class="desc">
+        <h3>IoT Protocols, Data, Security, and Interoperability
+</h3>
+        <p>IoT protocols, data formats, security standards, and interoperability enable efficient, secure, and seamless device communication.</p>
+        <div class="index">4 / 5</div>
+      </div>
+    </div>
+
+    <div class="card" onclick="openViewer('https://i.im.ge/2025/09/17/nidxJY.WhatsApp-Image-2025-09-17-at-23-02-55-c3d447f4.jpeg')">
+      <img src="https://i.im.ge/2025/09/17/nidxJY.WhatsApp-Image-2025-09-17-at-23-02-55-c3d447f4.jpeg" alt="Golden Sands">
+      <div class="desc">
+        <h3>Ayurvedic Plant Classifier
+</h3>
+        <p>An ML-powered demo that identifies Ayurvedic plants from images and displays their medicinal uses with confidence scores.</p>
+        <div class="index">5 / 5</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Fullscreen viewer -->
+  <div class="viewer" id="viewer">
+    <button class="close-btn" onclick="closeViewer()">×</button>
+    <img id="viewer-img" src="" alt="Full size photo">
+  </div>
+
+  <script>
+    function openViewer(src) {
+      document.getElementById('viewer-img').src = src;
+      document.getElementById('viewer').style.display = 'flex';
+    }
+    function closeViewer() {
+      document.getElementById('viewer').style.display = 'none';
+    }
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
